@@ -17,7 +17,7 @@ The **Unique ID System** script is designed to automatically generate and manage
 
 1. **Download the script** from [https://portal.cfx.re/](https://portal.cfx.re/).
 2. **Move the script** to your server's resource folder.
-3. **Add to server.cfg**:
+3. **Add to server.cfg before running the framework**:
    ```lua
    ensure unique_id
    ```
