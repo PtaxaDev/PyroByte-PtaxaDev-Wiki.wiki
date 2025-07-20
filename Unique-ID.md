@@ -28,4 +28,6 @@ Parameters:
 - `Config.Locale = "en"` - The language that will be used
 - `Config.DefaultStatus = 0` - If 0 you will need to "approve" each player via the `allowid id` command. If 1 players will be able to enter the server and will be assigned a unique id.
 - `Config.LicenseType = "steam"` - steam, licence (FiveM), licence2 (RockStar)
-  - If you are using `"steam"` you need to set `set steam_webApiKey "[KEY](http://steamcommunity.com/dev/apikey)"` in `server.cfg`
+  - If you are using `"steam"` you need to set `set steam_webApiKey "KEY"` in `server.cfg` | KEY = http://steamcommunity.com/dev/apikey
+- `Config.LicenseTypeCheckAdmin` = "license" - Administrators license, type must match what you specify in `admins.lua`
+  - `['license:00000000...'] = true,`, `['license2:00000000...'] = true,`, `['steam:00000000...'] = true,`
