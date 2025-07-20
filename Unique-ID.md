@@ -1,5 +1,10 @@
 The Unique ID System script is designed to automatically generate and manage unique player IDs on the FiveM server. It also includes access control, the ability to activate/deactivate players, logging via Discord Webhook, and integration with other resources via exports.
 
+## Dependency
+- `oxmysql`
+
+
+
 ## Install
 
 1. Download the script from https://portal.cfx.re/
@@ -32,7 +37,7 @@ Parameters:
   - If you are using `"steam"` you need to set `set steam_webApiKey "KEY"` in `server.cfg` | KEY = http://steamcommunity.com/dev/apikey
 - `Config.LicenseTypeCheckAdmin` = "license" - Administrators license, type must match what you specify in `admins.lua`
   - `['license:00000000...'] = true,`, `['license2:00000000...'] = true,`, `['steam:00000000...'] = true,`
-- `Config.CheckDuplicateLicense` - If you are using ESX or QB, or other frameworks that already have a check for duplicate licenses, then this parameter must be set to `false`
+- `Config.CheckDuplicateLicense` - If you are using ESX, or other frameworks that already have a check for duplicate licenses, then this parameter must be set to `false`
 - `Config.Contact` - Contact information to get "approval" for your unique id
 - `Config.WebhookURL` - Log Connecting Player in server
 
