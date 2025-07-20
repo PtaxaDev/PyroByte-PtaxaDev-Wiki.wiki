@@ -1,4 +1,4 @@
-# 👋 Welcome to the PyroByte Wiki!
+# 👋 Welcome to the PyroByte | PtaxaDev Wiki!
 
 This is the official documentation hub where you can learn everything about our products and how to configure them properly.
 
