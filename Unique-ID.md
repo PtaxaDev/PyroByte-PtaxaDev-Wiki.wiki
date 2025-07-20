@@ -1,1 +1,31 @@
-2
+The Unique ID System script is designed to automatically generate and manage unique player IDs on the FiveM server. It also includes access control, the ability to activate/deactivate players, logging via Discord Webhook, and integration with other resources via exports.
+
+## Install
+
+1. Download the script from https://portal.cfx.re/
+2. Move it to the resource folder
+3. Specify in server.cfg -> `ensure unique_id`
+### Setting up the configuration
+```lua
+Config = {}
+
+Config.Debug = false
+
+Config.Locale = "en"
+Config.DefaultStatus = 0 -- 0 - inactive, 1 - allow
+
+Config.LicenseType = "steam" -- dependency: server.cfg -> set steam_webApiKey ""
+Config.LicenseTypeCheckAdmin = "license"
+
+Config.CheckDuplicateLicense = true
+
+Config.Contact = "https://discord.gg/"
+
+Config.WebhookURL = ""
+
+```
+Parameters:
+- `Config.Locale = "en"` - The language that will be used
+- `Config.DefaultStatus = 0` - If 0 you will need to "approve" each player via the `allowid id` command. If 1 players will be able to enter the server and will be assigned a unique id.
+- `Config.LicenseType = "steam"` - steam, licence (FiveM), licence2 (RockStar)
+  - If you are using `"steam"` you need to set `set steam_webApiKey "[KEY](http://steamcommunity.com/dev/apikey)"` in `server.cfg`
