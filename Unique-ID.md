@@ -2,6 +2,7 @@ The Unique ID System script is designed to automatically generate and manage uni
 
 ## Dependency
 - `oxmysql`
+- If you are using `QBcore`, remove the `connectqueue` resource
 
 
 
