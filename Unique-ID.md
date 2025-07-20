@@ -5,6 +5,7 @@ The Unique ID System script is designed to automatically generate and manage uni
 1. Download the script from https://portal.cfx.re/
 2. Move it to the resource folder
 3. Specify in server.cfg -> `ensure unique_id`
+4. Start and connect in server
 ### Setting up the configuration
 ```lua
 Config = {}
