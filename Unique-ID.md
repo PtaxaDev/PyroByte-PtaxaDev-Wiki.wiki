@@ -11,7 +11,7 @@ The **Unique ID System** script is designed to automatically generate and manage
 
 ## Dependencies
 - **oxmysql**: Required for database operations.
-- **QBcore**: If using QBcore, remove the `connectqueue` resource to avoid conflicts.
+- **Conflict**: If using QBcore, remove the `connectqueue` resource to avoid conflicts.
 
 ## Installation
 
