@@ -36,5 +36,36 @@ Parameters:
 - `Config.WebhookURL` - Log Connecting Player in server
 
 ## Commands:
-- `/allow` { id } { true/false }
-- `/checkid` { id } { true/false }
+- `/allow` { unique id } { true/false }
+- `/checkid` { unique id } { true/false }
+
+## Exports:
+```lua
+-- EXEMPLE
+local id = PlayerPedId()
+
+local dynamicId = exports['unique_id']:getDynamicId(id)
+local uniqueId = exports['unique_id']:getUniqueId(dynamicId)
+local license = exports['unique_id']:getLicenseByUniqueId(uniqueId)
+```
+### Example command
+```lua
+-- server side
+RegisterCommand('test', function(source, args, rawCommand)
+
+    if not args[1] then
+        print('err id')
+        return
+    end
+
+    local id = tonumber(args[1])
+    
+    local dynamicId = exports['unique_id']:getDynamicId(id)
+    local uniqueId = exports['unique_id']:getUniqueId(dynamicId)
+    local license = exports['unique_id']:getLicenseByUniqueId(uniqueId)
+
+    print(uniqueId)
+    print(dynamicId)
+    print(json.encode(license, {indent = true}))
+end)
+``` 
