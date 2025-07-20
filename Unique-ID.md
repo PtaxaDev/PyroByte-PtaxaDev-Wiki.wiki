@@ -31,3 +31,4 @@ Parameters:
   - If you are using `"steam"` you need to set `set steam_webApiKey "KEY"` in `server.cfg` | KEY = http://steamcommunity.com/dev/apikey
 - `Config.LicenseTypeCheckAdmin` = "license" - Administrators license, type must match what you specify in `admins.lua`
   - `['license:00000000...'] = true,`, `['license2:00000000...'] = true,`, `['steam:00000000...'] = true,`
+- `Config.CheckDuplicateLicense` - If you are using ESX or QB, or other frameworks that already have a check for duplicate licenses, then this parameter must be set to `false`
