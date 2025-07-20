@@ -1,68 +1,94 @@
-The Unique ID System script is designed to automatically generate and manage unique player IDs on the FiveM server. It also includes access control, the ability to activate/deactivate players, logging via Discord Webhook, and integration with other resources via exports.
+# Unique ID System Documentation
 
-## Dependency
-- `oxmysql`
-- If you are using `QBcore`, remove the `connectqueue` resource
+The **Unique ID System** script is designed to automatically generate and manage unique player IDs on a FiveM server. It provides access control, player activation/deactivation, logging via Discord Webhook, and integration with other resources through exports.
 
+## Features
+- Automatic generation of unique player IDs.
+- Access control with player approval system.
+- Player activation/deactivation functionality.
+- Logging of player connections via Discord Webhook.
+- Export functions for integration with other resources.
 
+## Dependencies
+- **oxmysql**: Required for database operations.
+- **QBcore**: If using QBcore, remove the `connectqueue` resource to avoid conflicts.
 
-## Install
+## Installation
 
-1. Download the script from https://portal.cfx.re/
-2. Move it to the resource folder
-3. Specify in server.cfg -> `ensure unique_id`
-4. Start and connect in server
-### Setting up the configuration
+1. **Download the script** from [https://portal.cfx.re/](https://portal.cfx.re/).
+2. **Move the script** to your server's resource folder.
+3. **Add to server.cfg**:
+   ```lua
+   ensure unique_id
+   ```
+4. **Start the server** and connect to it.
+
+### Configuration Setup
+The configuration is defined in the `Config` table in the script's configuration file. Below is an example configuration with explanations of each parameter:
+
 ```lua
 Config = {}
 
-Config.Debug = false
+Config.Debug = false -- Enable debug mode for additional logging (true/false).
 
-Config.Locale = "en"
-Config.DefaultStatus = 0 -- 0 - inactive, 1 - allow
+Config.Locale = "en" -- Language used for messages.
+Config.DefaultStatus = 0 -- Default player status: 0 (inactive, requires approval), 1 (active, auto-approved).
 
-Config.LicenseType = "steam" -- dependency: server.cfg -> set steam_webApiKey ""
-Config.LicenseTypeCheckAdmin = "license"
+Config.LicenseType = "steam" -- License type for player identification: "steam", "license", or "license2".
+Config.LicenseTypeCheckAdmin = "license" -- License type for admin checks (must match admin entries in admins.lua).
 
-Config.CheckDuplicateLicense = true
+Config.CheckDuplicateLicense = true -- Enable duplicate license checking (set to false if using ESX or other frameworks with built-in checks).
 
-Config.Contact = "https://discord.gg/"
-
-Config.WebhookURL = ""
-
+Config.Contact = "https://discord.gg/" -- Contact link for players to request approval.
+Config.WebhookURL = "" -- Discord Webhook URL for logging player connections.
 ```
-If you are using `"steam"` you need to set `set steam_webApiKey "KEY"` in `server.cfg` | KEY = http://steamcommunity.com/dev/apikey
 
-Parameters:
-- `Config.Locale = "en"` - The language that will be used
-- `Config.DefaultStatus = 0` - If 0 you will need to "approve" each player via the `allowid id` command. If 1 players will be able to enter the server and will be assigned a unique id.
-- `Config.LicenseType = "steam"` - steam, licence (FiveM), licence2 (RockStar)
-- `Config.LicenseTypeCheckAdmin` = "license" - Administrators license, type must match what you specify in `admins.lua`
-  - `['license:00000000...'] = true,`, `['license2:00000000...'] = true,`, `['steam:00000000...'] = true,`
-- `Config.CheckDuplicateLicense` - If you are using ESX, or other frameworks that already have a check for duplicate licenses, then this parameter must be set to `false`
-- `Config.Contact` - Contact information to get "approval" for your unique id
-- `Config.WebhookURL` - Log Connecting Player in server
+> ⚠️ **Important**: If `Config.LicenseType = "steam"`, you must set `set steam_webApiKey "KEY"` in `server.cfg`. Obtain the Steam API key from [http://steamcommunity.com/dev/apikey](http://steamcommunity.com/dev/apikey).
 
-## Commands:
-- `/allow` { unique id } { true/false }
-- `/checkid` { unique id } { true/false }
+### Configuration Parameters
+- **`Config.Locale`**: Sets the language for in-game messages (e.g., `"en"` for English).
+- **`Config.DefaultStatus`**: 
+  - `0`: Players require manual approval via the `/allowid` command to join the server.
+  - `1`: Players are automatically assigned a unique ID and can join without approval.
+- **`Config.LicenseType`**: Specifies the license type for player identification:
+  - `"steam"`: Steam ID.
+  - `"license"`: FiveM license.
+  - `"license2"`: Rockstar license.
+- **`Config.LicenseTypeCheckAdmin`**: Defines the license type for admin checks. Must match the format in `admins.lua`, e.g.:
+  - `['license:00000000...'] = true`
+  - `['license2:00000000...'] = true`
+  - `['steam:00000000...'] = true`
+- **`Config.CheckDuplicateLicense`**: When set to `true`, checks for duplicate licenses. Set to `false` if using frameworks like ESX that already handle duplicate license checks.
+- **`Config.Contact`**: A link (e.g., Discord) where players can request approval for their unique ID.
+- **`Config.WebhookURL`**: Discord Webhook URL for logging player connection events.
 
-## Exports:
+## Commands
+The script provides the following admin commands for managing player IDs:
+
+- **`/allow {unique_id} {true/false}`**: Approves or denies a player’s access based on their unique ID.
+  - Example: `/allow 123 true` to allow player with ID 123.
+- **`/checkid {unique_id} {true/false}`**: Checks the status of a player’s unique ID.
+
+## Exports
+The script provides export functions for integration with other resources. Below is an example of how to use these exports:
+
 ```lua
--- EXEMPLE
+-- Example of using exports
 local id = PlayerPedId()
 
 local dynamicId = exports['unique_id']:getDynamicId(id)
 local uniqueId = exports['unique_id']:getUniqueId(dynamicId)
 local license = exports['unique_id']:getLicenseByUniqueId(uniqueId)
 ```
-### Example command
-```lua
--- server side
-RegisterCommand('test', function(source, args, rawCommand)
 
+### Example Command
+Below is an example of a server-side command that retrieves and prints player information using the script’s exports:
+
+```lua
+-- Server-side command example
+RegisterCommand('test', function(source, args, rawCommand)
     if not args[1] then
-        print('err id')
+        print('Error: ID not provided')
         return
     end
 
@@ -72,8 +98,14 @@ RegisterCommand('test', function(source, args, rawCommand)
     local uniqueId = exports['unique_id']:getUniqueId(dynamicId)
     local license = exports['unique_id']:getLicenseByUniqueId(uniqueId)
 
-    print(uniqueId)
-    print(dynamicId)
-    print(json.encode(license, {indent = true}))
+    print('Unique ID: ' .. uniqueId)
+    print('Dynamic ID: ' .. dynamicId)
+    print('License: ' .. json.encode(license, {indent = true}))
 end)
-``` 
+```
+
+## Notes
+- Ensure all dependencies are properly installed and configured before running the script.
+- For Steam-based identification, a valid Steam API key is required in `server.cfg`.
+- If using frameworks like ESX, disable `Config.CheckDuplicateLicense` to avoid conflicts with existing license checks.
+- Specify Config.Contact so that players know where to go to get their IDs removed.
