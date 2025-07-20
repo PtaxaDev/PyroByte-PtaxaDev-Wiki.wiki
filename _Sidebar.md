@@ -1,4 +1,11 @@
-# 📚 [Home](https://github.com/PtaxaDev/PyroByte-PtaxaDev-Wiki/wiki)
+# 🧠 PyroByte Wiki
 
-## 📜 Scripts
-- 🔗 [Unique ID](https://github.com/PtaxaDev/PyroByte-PtaxaDev-Wiki/wiki/Unique-ID)
+## 🏠 [Home](https://github.com/PtaxaDev/PyroByte-PtaxaDev-Wiki/wiki)
+
+---
+
+## 🧩 Scripts
+- 🔑 [Unique ID](https://github.com/PtaxaDev/PyroByte-PtaxaDev-Wiki/wiki/Unique-ID)
+- 📦 _Coming Soon..._
+
+---
