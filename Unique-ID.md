@@ -34,3 +34,7 @@ Parameters:
 - `Config.CheckDuplicateLicense` - If you are using ESX or QB, or other frameworks that already have a check for duplicate licenses, then this parameter must be set to `false`
 - `Config.Contact` - Contact information to get "approval" for your unique id
 - `Config.WebhookURL` - Log Connecting Player in server
+
+## Commands:
+- `/allow` { id } { true/false }
+- `/checkid` { id } { true/false }
